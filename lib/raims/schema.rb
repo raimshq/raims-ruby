@@ -17,6 +17,8 @@ module Raims
         target = CONTRACT.fetch('schemas')[key]
         fail_response(response) unless target.is_a?(Hash)
         schema = target.merge(schema.reject { |name, _value| name == '$ref' })
+        # The nullable SDK accessor still returns nil when bank details are omitted.
+        schema['required'] = schema.fetch('required', []) - ['bank_account'] if key == 'Withdrawal'
       end
       schema
     end
@@ -51,6 +53,7 @@ module Raims
         return if kinds.empty? || kinds.include?('null') || schema['nullable']
         fail_response(response)
       end
+      fail_response(response) if kinds == ['null']
       kind = kinds.find { |candidate| candidate != 'null' }
       case kind
       when 'object', nil
