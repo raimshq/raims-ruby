@@ -1938,10 +1938,6 @@ module Raims
       self['failure_reason']
     end
 
-    def bank_account
-      self['bank_account']
-    end
-
     def pix_destination
       self['pix_destination']
     end
@@ -1960,20 +1956,6 @@ module Raims
 
     def canceled_at
       self['canceled_at']
-    end
-  end
-
-  class WithdrawalBankAccount < ApiResource
-    def bank_code
-      self['bank_code']
-    end
-
-    def branch
-      self['branch']
-    end
-
-    def account_number_masked
-      self['account_number_masked']
     end
   end
 
