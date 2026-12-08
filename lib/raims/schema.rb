@@ -17,8 +17,6 @@ module Raims
         target = CONTRACT.fetch('schemas')[key]
         fail_response(response) unless target.is_a?(Hash)
         schema = target.merge(schema.reject { |name, _value| name == '$ref' })
-        # The nullable SDK accessor still returns nil when bank details are omitted.
-        schema['required'] = schema.fetch('required', []) - ['bank_account'] if key == 'Withdrawal'
       end
       schema
     end
