@@ -1021,6 +1021,30 @@ module Raims
     end
   end
 
+  class ForbiddenError < ApiResource
+    def missing_permissions
+      self['missing_permissions']
+    end
+
+    def code
+      self['code']
+    end
+
+    def message
+      self['message']
+    end
+
+    def details
+      self['details']
+    end
+  end
+
+  class ForbiddenErrorResponse < ApiResource
+    def error
+      self['error']
+    end
+  end
+
   class PaymentLink < ApiResource
     def id
       self['id']
