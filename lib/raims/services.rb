@@ -218,7 +218,7 @@ module Raims
       @client = client
     end
 
-    # Create or retrieve a payment link.
+    # Create a payment link.
     # @return [Raims::PaymentLink]
     def create(params = {}, options = {})
       @client.request('CreatePaymentLink', path_params: {}, params: params, options: options)
