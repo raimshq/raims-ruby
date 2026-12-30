@@ -24,6 +24,7 @@ Access these services through `Raims::RaimsClient`. Methods accept parameter has
 | `charges.retrieve_payment` | `GET /v1/charges/{id}/payment` | - | `Raims::PaymentReceipt` |
 | `charges.retrieve_receipt` | `GET /v1/charges/{id}/receipt` | - | `Raims::FinancialDocument` |
 | `charges.retrieve_boleto` | `GET /v1/charges/{id}/boleto` | - | `Raims::FinancialDocument` |
+| `charges.retrieve_boleto_limits` | `GET /v1/charges/boleto/limits` | - | `Raims::BoletoLimits` |
 | `charges.create_refund` | `POST /v1/charges/{id}/refunds` | [`CreateRefundParams`](#createrefundparams) | `Raims::Refund` |
 | `charges.list_refunds` | `GET /v1/charges/{id}/refunds` | [`ListChargeRefundsParams`](#listchargerefundsparams) | `Raims::ApiList` |
 | `charges.retrieve_refund_eligibility` | `GET /v1/charges/{id}/refund_eligibility` | - | `Raims::RefundEligibility` |

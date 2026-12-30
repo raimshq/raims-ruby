@@ -145,6 +145,38 @@ module Raims
     end
   end
 
+  class BoletoLimits < ApiResource
+    def limits
+      self['limits']
+    end
+  end
+
+  class BoletoMonthLimits < ApiResource
+    def month
+      self['month']
+    end
+
+    def monthly_limit
+      self['monthly_limit']
+    end
+
+    def reserved
+      self['reserved']
+    end
+
+    def consumed
+      self['consumed']
+    end
+
+    def remaining
+      self['remaining']
+    end
+
+    def period_ends_at
+      self['period_ends_at']
+    end
+  end
+
   class Charge < ApiResource
     def id
       self['id']
