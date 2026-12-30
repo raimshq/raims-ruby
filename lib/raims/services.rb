@@ -128,6 +128,12 @@ module Raims
       @client.request('GetChargeBoleto', path_params: {'id' => id}, params: params, options: options)
     end
 
+    # Get the monthly boleto issuance limit.
+    # @return [Raims::BoletoLimits]
+    def retrieve_boleto_limits(params = {}, options = {})
+      @client.request('GetBoletoLimits', path_params: {}, params: params, options: options)
+    end
+
     # Request a refund.
     # @return [Raims::Refund]
     def create_refund(id, params = {}, options = {})
